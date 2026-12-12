@@ -1,4 +1,4 @@
-# Mobile Application for Tracking Physical Activity and User Health
+# Mobile Application for Tracking User Physical Activity and Health
 
 A student engineering project for a mobile application that helps users record physical activity, review personal trends, and keep selected wellness information in one place. The project is in the analysis and design phase. The application is not a medical device and will not diagnose, treat, or replace advice from a healthcare professional.
 
@@ -8,7 +8,7 @@ A student engineering project for a mobile application that helps users record p
 
 | Item | Current information |
 |---|---|
-| Project title | Mobile Application for Tracking Physical Activity and User Health |
+| Project title | Mobile Application for Tracking User Physical Activity and Health |
 | Short name | Activity & Health Tracker (working name) |
 | Project type | Mobile health and fitness application |
 | Target users | Adults who want to record everyday activity and review personal wellness trends; the final user segment must be confirmed through interviews |
