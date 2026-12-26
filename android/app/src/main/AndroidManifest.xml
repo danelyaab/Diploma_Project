@@ -1,5 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application
+        <uses-permission android:name="android.permission.health.READ_STEPS"/>
+    <uses-permission android:name="android.permission.health.WRITE_STEPS"/>
+    <application android:allowBackup="false"
         android:label="diploma_project"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
@@ -30,6 +32,16 @@
         <meta-data
             android:name="flutterEmbedding"
             android:value="2" />
+            <activity android:name="kz.movewell.MainActivity" android:exported="false"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar"/>
+        <activity android:name="kz.movewell.PrivacyActivity" android:exported="true"/>
+        <activity-alias android:name="kz.movewell.PermissionUsage" android:targetActivity="kz.movewell.PrivacyActivity"
+            android:permission="android.permission.START_VIEW_PERMISSION_USAGE" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW_PERMISSION_USAGE"/>
+                <category android:name="android.intent.category.HEALTH_PERMISSIONS"/>
+            </intent-filter>
+        </activity-alias>
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and
