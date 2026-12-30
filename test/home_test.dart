@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import '../lib/home.dart';
+import 'package:diploma_project/home.dart';
 
 class TestStore implements Store {
   final data = <RowData>[];
@@ -36,19 +36,21 @@ void main() {
     expect(find.text('— / 45 мин'), findsOneWidget);
     expect(find.text('Нет данных'), findsOneWidget);
   });
-  testWidgets('AT-03: manual walk appears once and survives widget recreation',
-      (t) async {
-    await launch(t);
-    await tap(t, key('add'));
-    await tap(t, key('save'));
-    expect(store.data.length, 1);
-    expect(store.data.first['source'], 'Manual');
-    expect(find.text('30 / 45 мин'), findsOneWidget);
-    await t.pumpWidget(const SizedBox());
-    await launch(t);
-    expect(find.text('Ходьба, 30 мин'), findsOneWidget);
-    expect(find.textContaining('Manual'), findsOneWidget);
-  });
+  testWidgets(
+    'AT-03: manual walk appears once and survives widget recreation',
+        (t) async {
+      await launch(t);
+      await tap(t, key('add'));
+      await tap(t, key('save'));
+      expect(store.data.length, 1);
+      expect(store.data.first['source'], 'Manual');
+      expect(find.text('30 / 45 мин'), findsOneWidget);
+      await t.pumpWidget(const SizedBox());
+      await launch(t);
+      expect(find.text('Ходьба, 30 мин'), findsOneWidget);
+      expect(find.textContaining('Вручную'), findsOneWidget);
+    },
+  );
   for (final invalid in ['0', '-1', '', '1.5', '1441']) {
     testWidgets('AT-03: reject duration "$invalid"', (t) async {
       await launch(t);
@@ -93,12 +95,12 @@ void main() {
     store.data.add({
       'stamp': DateTime(n.year, n.month, n.day - 1).toIso8601String(),
       'type': 'Бег',
-      'minutes': 15
+      'minutes': 15,
     });
     await launch(t);
     expect(find.text('— / 45 мин'), findsOneWidget);
     await tap(t, find.text('Последние 7 дней'));
-    expect(find.text('Бег · 15 мин · Manual'), findsOneWidget);
+    expect(find.text('Бег · 15 мин · Вручную'), findsOneWidget);
     expect(find.text('Нет данных'), findsNWidgets(6));
   });
   testWidgets('Narrow phone layout', (t) async {
